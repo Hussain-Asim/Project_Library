@@ -1,6 +1,7 @@
-const myLibrary = [];
-
-function Book(title, author, pages) {
+const libraryArray = [];
+/*
+*/
+function BookObject(title, author, pages) {
     this.title = title;
     this.author = author;
     this.pages = pages;
@@ -10,51 +11,52 @@ function Book(title, author, pages) {
     this.id = crypto.randomUUID();
 }
 
-function addBookToLibrary(title, author, pages) {
+function addBookObjectToLibraryArray(title, author, pages) {
 
-    const book = new Book(title, author, pages);
-    // console.log(book);
-    myLibrary.push(book);
+    const bookObject = new BookObject(title, author, pages);
+    libraryArray.push(bookObject);
+    console.log(bookObject);
 
 }
 
-addBookToLibrary("Atomic Habits", "James Clear", "295 Pages");
-addBookToLibrary("Encyclopedia Brown", "Donald J. Sobol", "60 Pages");
-console.log(myLibrary);
+addBookObjectToLibraryArray("Atomic Habits", "James Clear", "295 Pages");
+addBookObjectToLibraryArray("Encyclopedia Brown", "Donald J. Sobol", "60 Pages");
+console.log(libraryArray);
 
 
-Book.prototype.togglingStatus = function (div) {
+BookObject.prototype.ToggleReadUnreadBtn = function (div) {
 
-    const readStatus = document.createElement("button");
-    readStatus.classList.add("readStatus");
-    readStatus.textContent = "Read";
-    div.append(readStatus);
+    const readBtn = document.createElement("button");
+    readBtn.classList.add("readStatus");
+    readBtn.textContent = "Read";
+    div.append(readBtn);
 
-    readStatus.addEventListener("click", () => {
-        if (readStatus.textContent == "Not Read") {
-            readStatus.textContent = "Read";
+    readBtn.addEventListener("click", () => {
+        if (readBtn.textContent == "Not Read") {
+            readBtn.textContent = "Read";
         } else {
-            readStatus.textContent = "Not Read";
+            readBtn.textContent = "Not Read";
         }
     });
 }
 
-function displayingBooksToPage() {
+displayingBookObjectToPage();
+function displayingBookObjectToPage() {
 
-    for (let i = 0; i < myLibrary.length; i++) {
+    for (let i = 0; i < libraryArray.length; i++) {
 
-        const divCards = document.createElement("div");
-        divCards.classList.add("cards");
-        document.body.appendChild(divCards);
+        const cardDiv = document.createElement("div");
+        cardDiv.classList.add("cards");
+        document.body.appendChild(cardDiv);
 
         const article = document.createElement("article");
         article.classList.add("card");
-        divCards.appendChild(article);
+        cardDiv.appendChild(article);
 
         const header = document.createElement("header");
         article.appendChild(header);
         const h2 = document.createElement("h2");
-        h2.textContent = myLibrary[i].title;
+        h2.textContent = libraryArray[i].title;
         header.appendChild(h2);
 
         const div = document.createElement("div");
@@ -63,12 +65,20 @@ function displayingBooksToPage() {
 
         const p = document.createElement("p");
 
-        p.textContent = myLibrary[i].author + ', ' + myLibrary[i].pages;
+        p.textContent = libraryArray[i].author + ', ' + libraryArray[i].pages;
 
         div.appendChild(p);
 
-        const togglebtn = new Book();
-        togglebtn.togglingStatus(div);
+        //article
+        //  header
+        //      h2
+        //  div 
+        //      p
+        //      readBtn
+        //      br
+
+        const bookObjectPrototypeAccess = new BookObject();
+        bookObjectPrototypeAccess.ToggleReadUnreadBtn(div);
 
         const br = document.createElement("br");
         br.classList.add("br");
@@ -81,53 +91,51 @@ function displayingBooksToPage() {
         div.append(deleteBtn);
 
         deleteBtn.addEventListener("click", () => {
-            divCards.remove();
+            cardDiv.remove();
         });
-
     }
-
 }
-displayingBooksToPage();
 
 const newBookBtn = document.createElement("BUTTON");
 newBookBtn.classList.add("newBookBtn");
 newBookBtn.textContent = "New Book"
 document.body.appendChild(newBookBtn);
 
-const dialog = document.getElementById("dialog");
+const dialogPop = document.getElementById("dialog");
 newBookBtn.addEventListener("click", function () {
-    dialog.showModal();
+    dialogPop.showModal();
 });
 
-const cancelBtn = document.getElementById("cancelBtn");
-cancelBtn.addEventListener("click", () => {
-    dialog.close();
+const formCancelBtn = document.getElementById("cancelBtn");
+formCancelBtn.addEventListener("click", () => {
+    dialogPop.close();
 });
 
-const addBtn = document.getElementById("addBtn");
+
+const formAddBtn = document.getElementById("addBtn");
 const form = document.getElementById("form");
 
 form.addEventListener("submit", () => {
 
-    const bookTitle = document.querySelector("#bookTitle").value;
-    const author = document.querySelector("#author").value;
-    const pages = document.querySelector("#pages").value;
+    const formBookTitleInputValue = document.querySelector("#bookTitle").value;
+    const formAuthorInputValue = document.querySelector("#author").value;
+    const formPagesInputValue = document.querySelector("#pages").value;
 
-    function displayingBooksToPage() {
-        for (let i = myLibrary.length - 1; i < myLibrary.length; i++) {
+    function displayingBookObjectToPage() {
+        for (let i = libraryArray.length - 1; i < libraryArray.length; i++) {
 
-            const divCards = document.createElement("div");
-            divCards.classList.add("cards");
-            document.body.appendChild(divCards);
+            const cardDiv = document.createElement("div");
+            cardDiv.classList.add("cards");
+            document.body.appendChild(cardDiv);
 
             const article = document.createElement("article");
             article.classList.add("card");
-            divCards.appendChild(article);
+            cardDiv.appendChild(article);
 
             const header = document.createElement("header");
             article.appendChild(header);
             const h2 = document.createElement("h2");
-            h2.textContent = myLibrary[i].title;
+            h2.textContent = libraryArray[i].title;
             header.appendChild(h2);
 
             const div = document.createElement("div");
@@ -135,11 +143,11 @@ form.addEventListener("submit", () => {
             article.appendChild(div);
 
             const p = document.createElement("p");
-            p.textContent = myLibrary[i].author + ', ' + myLibrary[i].pages + ' ' + 'Pages';
+            p.textContent = libraryArray[i].author + ', ' + libraryArray[i].pages + ' ' + 'Pages';
 
             div.appendChild(p);
-            const togglebtn = new Book();
-            togglebtn.togglingStatus(div);
+            const bookObjectPrototypeAccess = new BookObject();
+            bookObjectPrototypeAccess.ToggleReadUnreadBtn(div);
 
             const br = document.createElement("br");
             br.classList.add("br");
@@ -151,12 +159,12 @@ form.addEventListener("submit", () => {
             div.append(deleteBtn)
 
             deleteBtn.addEventListener("click", () => {
-                divCards.remove();
+                cardDiv.remove();
             });
         }
     }
     event.preventDefault();
-    dialog.close();
-    addBookToLibrary(bookTitle, author, pages);
-    displayingBooksToPage();
+    dialogPop.close();
+    addBookObjectToLibraryArray(formBookTitleInputValue, formAuthorInputValue, formPagesInputValue);
+    displayingBookObjectToPage();
 });
