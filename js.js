@@ -1,14 +1,32 @@
 const libraryArray = [];
-/*
+
+/* Class Syntax
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+  sayHi() {
+    alert(this.name);
+  }
+}
+// Usage:
+let user = new User("John");
+user.sayHi();
 */
-function BookObject(title, author, pages) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.info = function () {
+
+class BookObject {
+
+    constructor(title, author, pages) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.id = crypto.randomUUID();
+
+    }
+
+    info() {
         return `${this.title} by ${this.author}, ${this.pages}`
     }
-    this.id = crypto.randomUUID();
 }
 
 function addBookObjectToLibraryArray(title, author, pages) {
@@ -168,3 +186,4 @@ form.addEventListener("submit", () => {
     addBookObjectToLibraryArray(formBookTitleInputValue, formAuthorInputValue, formPagesInputValue);
     displayingBookObjectToPage();
 });
+
